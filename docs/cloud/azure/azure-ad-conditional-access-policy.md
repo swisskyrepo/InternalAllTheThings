@@ -4,6 +4,7 @@ Conditional Access is used to restrict access to resources to compliant devices 
 
 * [rbnroot/CAPSlock](https://github.com/rbnroot/CAPSlock) - Offline Conditional Access (CA) analysis tool built on top of a roadrecon database.
 * [absolomb/FindMeAccess](https://github.com/absolomb/FindMeAccess) - Tool for finding gaps in Azure/M365 MFA requirements for different resources, client ids, and user agents.
+* [dirkjanm/ROADtools](https://github.com/dirkjanm/ROADtools/pull/153) - Pull request #153
 
 ## Enumerate Conditional Access Policies
 
@@ -21,11 +22,24 @@ Conditional Access is used to restrict access to resources to compliant devices 
 | Legacy Protocols          | /                                                               |
 | Domain Joined             | /                                                               |
 
-```ps1
-python3 CAPSlock.py analyze -u <userprincipalname> --resource <resource-id> [options]
-python3 CAPSlock.py what-if -u <userprincipalname> --resource <resource-id> [options]
-python3 CAPSlock.py web-gui --port 8080
-```
+* [rbnroot/CAPSlock](https://github.com/rbnroot/CAPSlock) - CAPSlock is an offline Conditional Access (CA) analysis tool built on top of a roadrecon database.
+
+    ```powershell
+    # capslock
+    python3 CAPSlock.py get-policies -u <userprincipalname> [options]
+    python3 CAPSlock.py analyze -u <userprincipalname> --resource <resource-id> [options]
+    python3 CAPSlock.py analyze -u <userprincipalname> --acr <acr> [options]
+    # capslock-web
+    python3 CAPSlock.py web-gui [options]
+    python3 CAPSlock.py web-gui --port 8080
+    python3 CAPSlock.py web-gui --host 127.0.0.1 --reload
+    ```
+
+* [dirkjanm/ROADtools](https://github.com/dirkjanm/ROADtools/pull/153) - pull #153
+
+    ```powershell
+    python capfilter.py -d roadrecon.db -u UPN -m -c  --resource_id XXXXX -p Windows --country FR --client Browser
+    ```
 
 ## Bypassing CAP by faking device compliance
 

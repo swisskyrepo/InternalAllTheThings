@@ -44,6 +44,12 @@ Enable-ADOptionalFeature -Identity 'CN=Recycle Bin Feature,CN=Optional Features,
     Get-ADObject -Filter 'Name -Like "*User*"' -IncludeDeletedObjects 
     ```
 
+* List deleted objects with NetExec
+
+    ```ps1
+    poetry run nxc ldap 10.10.10.10 -u username -p Passw0rd -M tombstone
+    ```
+
 ## Restore Objects
 
 **Requirements**:
@@ -71,10 +77,11 @@ On restoration some objects retains attributes:
     bloodyAD --host 10.10.10.10 -d domain -u user -p 'Password123!' get object 'CN=Users,DC=domain,DC=local' --attr ntsecuritydescriptor --resolve-sd
     ```
 
-* Restore the object using the sAMAccountName or objectSID
+* Restore the object using the `sAMAccountName` or `objectSID`
 
     ```ps1
     bloodyAD -u user -d domain -p 'Password123!' --host 10.10.10.10 set restore 'S-1-5-21-1394970401-3214794726-2504819329-1104'
+    poetry run nxc ldap 10.10.10.10 -u username -p Passw0rd -M tombstone -o ACTION=restore ID=XXXXX-XXXX-XXXXXX
     ```
 
 ## References
